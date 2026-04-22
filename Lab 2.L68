@@ -1,0 +1,35 @@
+0000260E Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 2/24/2026 7:53:34 PM
+
+00000000                             1  *-----------------------------------------------------------
+00000000                             2  * Title      :Lab 3.C
+00000000                             3  * Written by :Henry Belik
+00000000                             4  * Date       :2/19/2026
+00000000                             5  * Description:
+00000000                             6  *-----------------------------------------------------------
+0000260E                             7      ORG    $00260E
+0000260E                             8  START:
+0000260E  162E 0003                  9      MOVE.B 3(A6),D3
+00002612  3D6C 0004 0006            10      MOVE.W 4(A4),6(A6)
+00002618  2A1E                      11      MOVE.L (A6)+,D5
+0000261A  31DC 2522                 12      MOVE.W (A4)+,$002522
+0000261E  1938 252E                 13      MOVE.B $00252E,-(A4)
+00002622  47F8 252A                 14      LEA.L  $00252A,A3
+00002626  3C13                      15      MOVE.W (A3),D6
+00002628                            16  
+00002628                            17  
+00002628  FFFF FFFF                 18      SIMHALT             ; halt simulator
+0000262C                            19  
+0000262C                            20  * Put variables and constants here
+0000262C                            21  
+0000262C                            22      END    START        ; last line of source
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+START               260E

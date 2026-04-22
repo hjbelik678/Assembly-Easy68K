@@ -1,0 +1,36 @@
+00002010 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 3/15/2026 11:28:04 PM
+
+00000000                             1  *-----------------------------------------------------------
+00000000                             2  * Title      : Lab 3.C
+00000000                             3  * Written by : Henry Belik
+00000000                             4  * Description: Addressing modes
+00000000                             5  *-----------------------------------------------------------
+00000000                             6  
+00002010                             7          ORG    $002010
+00002010                             8  
+00002010                             9  START:
+00002010                            10  
+00002010  43F8 2100                 11          LEA     $002100,A1
+00002014  7E0A                      12          MOVE.L  #10,D7
+00002016  701B                      13          MOVEQ   #27,D0
+00002018  123C 001B                 14          MOVE.B  #27,D1
+0000201C  143C 00E4                 15          MOVE.B  #-28,D2
+00002020  363C 03E9                 16          MOVE.W  #1001,D3
+00002024  283C 01010101             17          MOVE.L  #$01010101,D4
+0000202A  1A31 7010                 18          MOVE.B  16(A1,D7),D5
+0000202E  1C3A 00E0                 19          MOVE.B  $002110(PC),D6
+00002032                            20  
+00002032  FFFF FFFF                 21          SIMHALT
+00002036                            22  
+00002036                            23          END START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+START               2010

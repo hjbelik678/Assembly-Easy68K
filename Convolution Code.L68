@@ -1,0 +1,88 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 4/15/2026 3:11:41 PM
+
+00000000                             1  *-----------------------------------------------------------
+00000000                             2  * Title      :Convolution
+00000000                             3  * Written by :Henry Belik
+00000000                             4  * Date       :2026
+00000000                             5  * Description:
+00000000                             6  *-----------------------------------------------------------
+00001000                             7      ORG    $1000
+00001000                             8  START:
+00001000  41F9 00002000              9      LEA     IMAGE, A0        
+00001006  43F9 00002012             10      LEA     KERNEL, A1       
+0000100C  45F9 0000201A             11      LEA     RESULT, A2       
+00001012                            12  
+00001012  3010                      13      MOVE.W  (A0), D0         
+00001014  C1D1                      14      MULS.W  (A1), D0         
+00001016  3228 0002                 15      MOVE.W  2(A0), D1        
+0000101A  C3E9 0002                 16      MULS.W  2(A1), D1        
+0000101E  D041                      17      ADD.W   D1, D0
+00001020  3228 0006                 18      MOVE.W  6(A0), D1        
+00001024  C3E9 0004                 19      MULS.W  4(A1), D1        
+00001028  D041                      20      ADD.W   D1, D0
+0000102A  3228 0008                 21      MOVE.W  8(A0), D1        
+0000102E  C3E9 0006                 22      MULS.W  6(A1), D1        
+00001032  D041                      23      ADD.W   D1, D0
+00001034  34C0                      24      MOVE.W  D0, (A2)+        
+00001036                            25  
+00001036  3028 0002                 26      MOVE.W  2(A0), D0        
+0000103A  C1D1                      27      MULS.W  (A1), D0
+0000103C  3228 0004                 28      MOVE.W  4(A0), D1        
+00001040  C3E9 0002                 29      MULS.W  2(A1), D1
+00001044  D041                      30      ADD.W   D1, D0
+00001046  3228 0008                 31      MOVE.W  8(A0), D1        
+0000104A  C3E9 0004                 32      MULS.W  4(A1), D1
+0000104E  D041                      33      ADD.W   D1, D0
+00001050  3228 000A                 34      MOVE.W  10(A0), D1       
+00001054  C3E9 0006                 35      MULS.W  6(A1), D1
+00001058  D041                      36      ADD.W   D1, D0
+0000105A  34C0                      37      MOVE.W  D0, (A2)+        
+0000105C                            38  
+0000105C  3028 0006                 39      MOVE.W  6(A0), D0        
+00001060  C1D1                      40      MULS.W  (A1), D0
+00001062  3228 0008                 41      MOVE.W  8(A0), D1        
+00001066  C3E9 0002                 42      MULS.W  2(A1), D1
+0000106A  D041                      43      ADD.W   D1, D0
+0000106C  3228 000C                 44      MOVE.W  12(A0), D1       
+00001070  C3E9 0004                 45      MULS.W  4(A1), D1
+00001074  D041                      46      ADD.W   D1, D0
+00001076  3228 000E                 47      MOVE.W  14(A0), D1       
+0000107A  C3E9 0006                 48      MULS.W  6(A1), D1
+0000107E  D041                      49      ADD.W   D1, D0
+00001080  34C0                      50      MOVE.W  D0, (A2)+        
+00001082                            51  
+00001082  3028 0008                 52      MOVE.W  8(A0), D0        
+00001086  C1D1                      53      MULS.W  (A1), D0
+00001088  3228 000A                 54      MOVE.W  10(A0), D1       
+0000108C  C3E9 0002                 55      MULS.W  2(A1), D1
+00001090  D041                      56      ADD.W   D1, D0
+00001092  3228 000E                 57      MOVE.W  14(A0), D1       
+00001096  C3E9 0004                 58      MULS.W  4(A1), D1
+0000109A  D041                      59      ADD.W   D1, D0
+0000109C  3228 0010                 60      MOVE.W  16(A0), D1       
+000010A0  C3E9 0006                 61      MULS.W  6(A1), D1
+000010A4  D041                      62      ADD.W   D1, D0
+000010A6  34C0                      63      MOVE.W  D0, (A2)+        
+000010A8                            64  
+000010A8  FFFF FFFF                 65      SIMHALT
+000010AC                            66  
+00002000                            67      ORG    $2000
+00002000= 0001 0002 0003 0...       68  IMAGE:   DC.W    1, 2, 3, 4, 5, 6, 7, 8, 9
+00002012= FFFF FFFE 0000 0001       69  KERNEL:  DC.W    -1, -2, 0, 1
+0000201A                            70  RESULT:  DS.W    4
+00002022                            71  
+00002022                            72      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+IMAGE               2000
+KERNEL              2012
+RESULT              201A
+START               1000

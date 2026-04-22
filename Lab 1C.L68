@@ -1,0 +1,64 @@
+0000204A Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 2/3/2026 8:47:57 PM
+
+00000000                             1  *-----------------------------------------------------------
+00000000                             2  * Title      : Lab 1C
+00000000                             3  * Written by : Henry Belik
+00000000                             4  * Date       : 2/1/2026
+00000000                             5  * Description: prewritten program that selects characters from memory to spell out a phrase.
+00000000                             6  *-----------------------------------------------------------
+00002000                             7      ORG $2000
+00002000= 41424344 45464748 ...      8      DC.L 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+0000201C                             9  
+00002020                            10      ORG $2020
+00002020= 61626364 65666768 ...     11      DC.L 'abcdefghijklmnopqrstuvwxyz'
+0000203C                            12  
+00002040                            13      ORG $2040
+00002040= 3031 3233 3435 3...       14      DC.W '0123456789'   
+0000204A                            15  
+0000204A                            16  START:                  ; first instruction of program
+0000204A                            17  
+0000204A  45F8 2000                 18      LEA.L $002000,A2 ; Load effective address $2000 into address register A2
+0000204E  47F8 2020                 19      LEA.L $002020,A3 ; Load effective address $2020 into address register A3
+00002052  49F8 2040                 20      LEA.L $002040,A4 ; Load effective address $2040 into address register A4
+00002056  43F8 2200                 21      LEA.L $002200,A1 ; Load effective address $2200 into address register A1
+0000205A                            22      
+0000205A  12F8 2016                 23      MOVE.B $002016,(A1)+ ; Move byte from address $2016 to address in A1, then increment A1
+0000205E  12F8 2024                 24      MOVE.B $002024,(A1)+ ; Move byte from address $2024 to address in A1, then increment A1
+00002062  12F8 202B                 25      MOVE.B $00202B,(A1)+ ; Move byte from address $202B to address in A1, then increment A1
+00002066  12F8 2022                 26      MOVE.B $002022,(A1)+ ; Move byte from address $2022 to address in A1, then increment A1
+0000206A  12F8 202E                 27      MOVE.B $00202E,(A1)+ ; Move byte from address $202E to address in A1, then increment A1
+0000206E  12F8 202C                 28      MOVE.B $00202C,(A1)+ ; Move byte from address $202C to address in A1, then increment A1
+00002072  12F8 2024                 29      MOVE.B $002024,(A1)+ ; Move byte from address $2024 to address in A1, then increment A1 
+00002076  12FC 0020                 30      MOVE.B #32,(A1)+ ; Move byte value 32 (space character) to address in A1, then increment A1
+0000207A  12EB 0013                 31      MOVE.B 19(A3) ,(A1)+ ; Move byte from address $2033 (A3 + 19) to address in A1, then increment A1
+0000207E  12EB 000E                 32      MOVE.B 14(A3) ,(A1)+ ; Move byte from address $202E (A3 + 14) to address in A1, then increment A1
+00002082  12FC 0020                 33      MOVE.B #32,(A1)+ ; Move byte value 32 (space character) to address in A1, then increment A1
+00002086  12EA 0002                 34      MOVE.B 2(A2) ,(A1)+ ; Move byte from address $2002 (A2 + 2) to address in A1, then increment A1
+0000208A  12EA 0012                 35      MOVE.B 18(A2) ,(A1)+ ; Move byte from address $2012 (A2 + 18) to address in A1, then increment A1
+0000208E  12EA 0002                 36      MOVE.B 2(A2) ,(A1)+ ; Move byte from address $2002 (A2 + 2) to address in A1, then increment A1
+00002092  12EA 0008                 37      MOVE.B 8(A2) ,(A1)+ ; Move byte from address $2008 (A2 + 8) to address in A1, then increment A1
+00002096  12FC 0020                 38      MOVE.B #32,(A1)+ ; Move byte value 32 (space character) to address in A1, then increment A1
+0000209A  12EC 0003                 39      MOVE.B 3(A4) ,(A1)+ ; Move byte from address $2043 (A4 + 3) to address in A1, then increment A1
+0000209E  12EC 0002                 40      MOVE.B 2(A4) ,(A1)+ ; Move byte from address $2042 (A4 + 2) to address in A1, then increment A1
+000020A2  12D4                      41      MOVE.B (A4) ,(A1)+ ; Move byte from address $2040 (A4) to address in A1, then increment A1
+000020A4  12FC 0021                 42      MOVE.B #33,(A1)+ ; Move byte value 33 ('!') to address in A1, then increment A1
+000020A8  12FC 0021                 43      MOVE.B #33,(A1)+ ; Move byte value 33 ('!') to address in A1, then increment A1
+000020AC  12FC 0021                 44      MOVE.B #33,(A1)+ ; Move byte value 33 ('!') to address in A1, then increment A1
+000020B0  12FC 0020                 45      MOVE.B #32,(A1)+ ; Move byte value 32 (space character) to address in A1, then increment A1
+000020B4                            46  
+000020B4  FFFF FFFF                 47      SIMHALT             ; halt simulator
+000020B8                            48  
+000020B8                            49  * Put variables and constants here
+000020B8                            50  
+000020B8                            51      END    START        ; last line of source
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+START               204A

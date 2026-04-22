@@ -1,0 +1,72 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 2/15/2026 10:25:31 PM
+
+00000000                             1  *-----------------------------------------------------------
+00000000                             2  * Title      : Lab 1.O
+00000000                             3  * Written by :
+00000000                             4  * Date       :
+00000000                             5  * Description: Copy name and SSN using multiple addressing modes
+00000000                             6  *-----------------------------------------------------------
+00000000                             7  
+00002000                             8          ORG $2000
+00002000= 48 65 6E 72 79 20 ...      9  NAME:   DC.B 'Henry Belik'
+0000200B                            10  
+00002050                            11          ORG $2050
+00002050= 31 36 37 2D 33 30 ...     12  SSN:    DC.B '167-30-0048'
+0000205B                            13  
+00001000                            14          ORG $1000        ; code starts here
+00001000                            15  START:
+00001000                            16  
+00001000                            17  * Load source and destination addresses
+00001000  45F8 2000                 18          LEA NAME,A2
+00001004  43F8 2100                 19          LEA $2100,A1
+00001008                            20  
+00001008                            21  * Address register direct (An)
+00001008  2A49                      22          MOVEA.L A1,A5
+0000100A                            23  
+0000100A                            24  * Copy name using (An)+ and (An)
+0000100A  12DA                      25          MOVE.B (A2)+,(A1)+
+0000100C  12DA                      26          MOVE.B (A2)+,(A1)+
+0000100E  12DA                      27          MOVE.B (A2)+,(A1)+
+00001010  12DA                      28          MOVE.B (A2)+,(A1)+
+00001012  12DA                      29          MOVE.B (A2)+,(A1)+
+00001014  12DA                      30          MOVE.B (A2)+,(A1)+
+00001016  12DA                      31          MOVE.B (A2)+,(A1)+
+00001018  12DA                      32          MOVE.B (A2)+,(A1)+
+0000101A  12DA                      33          MOVE.B (A2)+,(A1)+
+0000101C  12D2                      34          MOVE.B (A2),(A1)+
+0000101E                            35  
+0000101E                            36  * Demonstrate predecrement -(An)
+0000101E  12E1                      37          MOVE.B -(A1),(A1)+
+00001020                            38  
+00001020                            39  * Now copy SSN
+00001020  49F8 2050                 40          LEA SSN,A4
+00001024  47F8 2160                 41          LEA $2160,A3
+00001028                            42  
+00001028                            43  * Displacement addressing d(An)
+00001028  16EC 0000                 44          MOVE.B 0(A4),(A3)+
+0000102C  16EC 0001                 45          MOVE.B 1(A4),(A3)+
+00001030  16EC 0002                 46          MOVE.B 2(A4),(A3)+
+00001034  16EC 0003                 47          MOVE.B 3(A4),(A3)+
+00001038  16EC 0004                 48          MOVE.B 4(A4),(A3)+
+0000103C  16EC 0005                 49          MOVE.B 5(A4),(A3)+
+00001040  16EC 0006                 50          MOVE.B 6(A4),(A3)+
+00001044  16EC 0007                 51          MOVE.B 7(A4),(A3)+
+00001048  16EC 0008                 52          MOVE.B 8(A4),(A3)+
+0000104C  16EC 0009                 53          MOVE.B 9(A4),(A3)+
+00001050  16EC 000A                 54          MOVE.B 10(A4),(A3)+
+00001054                            55  
+00001054  FFFF FFFF                 56          SIMHALT
+00001058                            57          END START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+NAME                2000
+SSN                 2050
+START               1000
